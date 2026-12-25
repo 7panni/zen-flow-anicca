@@ -135,6 +135,13 @@ header p{line-height:1.75;white-space:nowrap}#credits small{line-height:1.8}
 
 #language{pointer-events:auto;margin:auto;min-width:40px;height:32px;color:#52645e;font:13px Georgia,serif}
 #about{min-height:34px}
+html:lang(en) header{flex-direction:column;gap:4px}
+html:lang(en) header>div{display:grid;grid-template-columns:auto auto;justify-items:start}
+html:lang(en) header :is(h1,#verse){writing-mode:horizontal-tb}
+html:lang(en) header h1{grid-column:1/-1}
+html:lang(en) header button{margin:0;letter-spacing:0;justify-items:start}
+html:lang(en) header #verse{white-space:normal;width:min(270px,42vw)}
+html:lang(en) #verse span+span{left:0}
 html:lang(en) h1{font:normal clamp(24px,4vw,42px)/1 Georgia,serif;letter-spacing:.035em}
 html:lang(en) #verse{font:italic 14px/1.5 Georgia,serif;letter-spacing:0}
 html:lang(en) :is(#palette button,#hint,#status,#about,#credits small,#credits h2,#ambients label){letter-spacing:0;text-indent:0}
@@ -145,10 +152,20 @@ html:lang(en) #ambients input{width:60%}
 html:lang(en) #modes button{gap:3px;font-size:14px}
 html:lang(en) #status{white-space:normal;width:min(230px,70vw)}
 @media(max-width:410px){
+ html:lang(en) h1{font-size:clamp(19px,6.2vw,24px)}
  html:lang(en) #speed svg,html:lang(en) #hint:before,html:lang(en) #hint:after{display:none}
  html:lang(en) #current,html:lang(en) #speed{padding:0 7px;font-size:13px}
  html:lang(en) nav{gap:4px;right:3vw}
  html:lang(en) #palette button{font-size:clamp(10px,2.95vw,12px)}
+}
+@media(max-width:520px){
+ html:lang(en) header{left:4vw}
+ html:lang(en) #verse{font-size:13px}
+ html:lang(en) #modes{top:calc(max(4.5vh,env(safe-area-inset-top) + 12px) + 52px)}
+}
+@media(max-width:355px){
+ html:lang(en) nav button{width:32px}
+ html:lang(en) #current,html:lang(en) #speed{padding:0 5px}
 }
 @media(max-height:560px){
  html:lang(en) #verse{font-size:clamp(10px,3.4vh,13px)}
