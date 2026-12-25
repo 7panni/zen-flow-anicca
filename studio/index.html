@@ -132,6 +132,29 @@ header p{line-height:1.75;white-space:nowrap}#credits small{line-height:1.8}
 #verse span+span{position:absolute;right:0;top:0}
 #verse[data-line="ink"] span:first-child,#verse[data-line="fade"] span:last-child{opacity:1;transition-delay:1.95s}
 #verse[data-line="ink"]:not(.returning) span:first-child{transition-delay:0s}
+
+#language{pointer-events:auto;margin:auto;min-width:40px;height:32px;color:#52645e;font:13px Georgia,serif}
+#about{min-height:34px}
+html:lang(en) h1{font:normal clamp(24px,4vw,42px)/1 Georgia,serif;letter-spacing:.035em}
+html:lang(en) #verse{font:italic 14px/1.5 Georgia,serif;letter-spacing:0}
+html:lang(en) :is(#palette button,#hint,#status,#about,#credits small,#credits h2,#ambients label){letter-spacing:0;text-indent:0}
+html:lang(en) #palette button{font-size:clamp(11px,3vw,14px);width:clamp(44px,15vw,80px)}
+html:lang(en) #palette{gap:min(1vw,18px)}
+html:lang(en) #tracks button{font-size:13px}
+html:lang(en) #ambients input{width:60%}
+html:lang(en) #modes button{gap:3px;font-size:14px}
+html:lang(en) #status{white-space:normal;width:min(230px,70vw)}
+@media(max-width:410px){
+ html:lang(en) #speed svg,html:lang(en) #hint:before,html:lang(en) #hint:after{display:none}
+ html:lang(en) #current,html:lang(en) #speed{padding:0 7px;font-size:13px}
+ html:lang(en) nav{gap:4px;right:3vw}
+ html:lang(en) #palette button{font-size:clamp(10px,2.95vw,12px)}
+}
+@media(max-height:560px){
+ html:lang(en) #verse{font-size:clamp(10px,3.4vh,13px)}
+ html:lang(en) h1{font-size:22px}
+ #language,#about{height:28px;min-height:28px}
+}
 </style>
 <main data-art="flow">
 <canvas id="linen" aria-hidden="true"></canvas>
@@ -141,6 +164,7 @@ header p{line-height:1.75;white-space:nowrap}#credits small{line-height:1.8}
 <header>
 <div><h1>色无常</h1>
 <button id="about" aria-label="关于色无常" aria-haspopup="dialog"><span>关于</span></button>
+<button id="language" type="button">EN</button>
 </div><p id="verse" data-line="idle"><span class="verse-text">染得一池心上色</span><span class="verse-text">静观来去不须留</span></p>
 </header>
 <nav aria-label="画面控制">
@@ -201,5 +225,6 @@ header p{line-height:1.75;white-space:nowrap}#credits small{line-height:1.8}
 <script src="ambience.js"></script>
 <script src="stream.js"></script>
 <script src="sound.js"></script>
+<script src="language.js"></script>
 <script src="play.js"></script>
 </html>

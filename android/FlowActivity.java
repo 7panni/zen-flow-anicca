@@ -47,6 +47,7 @@ public final class FlowActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setBlockNetworkLoads(true);
         settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
         page.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView view, String url) {

@@ -11,7 +11,7 @@ const states=[0,1].map(()=>({first:true,remaining:1,last:0}));
 let state=states[1];
 function notice(message){
   const el=byId('status');
-  el.textContent=message;el.style.opacity=1;
+  el.textContent=tr(message);el.style.opacity=1;
   clearTimeout(noticeTimer);
   noticeTimer=setTimeout(()=>el.style.opacity=0,1800);
 }
@@ -27,7 +27,7 @@ function palette(){
     if(i===5){
       dot.innerHTML='<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3C14 10 7.8 15.6 7.8 22a10.2 10.2 0 1 0 20.4 0C28.2 15.6 22 10 18 3Z"/><path d="M12 22a6 6 0 0 0 5 6" fill="none"/></svg>';
     }else dot.appendChild(swatch(i));
-    button.append(dot,dye[0]);
+    button.append(dot,tr(dye[0]));
     button.onclick=()=>choose(i);
     byId('palette').appendChild(button);
   });
@@ -86,7 +86,7 @@ function showLine(line){
     state.minReadTime=verse.classList.contains('returning')?5.3:3.5;
     verse.dataset.line=line;
   }
-  verse.setAttribute('aria-label',line==='ink'?'染得一池心上色':line==='fade'?'静观来去不须留':'');
+  verse.setAttribute('aria-label',line==='ink'?tr('染得一池心上色'):line==='fade'?tr('静观来去不须留'):'');
 }
 function startLoop(){
   if(!frame&&!document.hidden)frame=requestAnimationFrame(next);
@@ -261,9 +261,9 @@ document.addEventListener('focusin',e=>{
 });
 function controls(){
   const current=byId('current'),speed=byId('speed');
-  const choices=weaving?settings:['轻柔','流动'],selected=weaving?fabric.level:Number(!gentle);
+  const choices=(weaving?settings:['轻柔','流动']).map(tr),selected=weaving?fabric.level:Number(!gentle);
   current.textContent=choices[selected];
-  current.title=weaving?'布面湿度':'水势';
+  current.title=tr(weaving?'布面湿度':'水势');
   current.setAttribute('aria-label',current.title+' · '+current.textContent);
   dropdown(current,choices,selected,i=>{
     if(weaving){
@@ -272,9 +272,9 @@ function controls(){
     }else gentle=i===0;
   });
   const times=[10,30,60,120];
-  speed.querySelector('span').textContent=life+' 秒';
-  speed.setAttribute('aria-label','褪色时间，当前 '+life+' 秒');
-  dropdown(speed,times.map(t=>t+' 秒'),times.indexOf(life),i=>{life=times[i]});
+  speed.querySelector('span').textContent=life+(en?' s':' 秒');
+  speed.setAttribute('aria-label',tr('褪色时间')+' · '+life+(en?' s':' 秒'));
+  dropdown(speed,times.map(t=>t+(en?' s':' 秒')),times.indexOf(life),i=>{life=times[i]});
 }
 function mode(dye){
   if(dye===weaving)return;
@@ -290,7 +290,7 @@ function mode(dye){
   byId('fabric').setAttribute('aria-pressed',weaving);
   byId('liquid').setAttribute('aria-pressed',!weaving);
   const hint=byId('hint');
-  hint.textContent=weaving?'轻触落染，试试先用清水润布':'轻触落染，选清水拨动颜色';
+  updateHint();
   hint.style.opacity=state.first?1:0;
   byId('status').style.opacity=0;
   controls();
@@ -306,12 +306,13 @@ byId('liquid').onclick=()=>mode(false);
 quiet.addEventListener?.('change',()=>{gentle=quiet.matches;controls()});
 const names=['山间溪流','远处鸟鸣','静音'];
 function refreshTracks(){
-  const name=names[creek.index];
+  const name=tr(names[creek.index]);
   const sound=byId('sound');
   sound.setAttribute('aria-pressed',creek.on);
-  sound.setAttribute('aria-label','声音，当前'+name);
-  sound.title='声音 · '+name;
+  sound.setAttribute('aria-label',tr('声音')+' · '+name);
+  sound.title=tr('声音')+' · '+name;
   Array.from(byId('tracks').children).forEach((button,i)=>{
+    button.textContent=tr(names[i]);
     button.setAttribute('aria-pressed',creek.index===i);
   });
 }
@@ -362,4 +363,24 @@ credits.onclick=e=>{
   const box=credits.getBoundingClientRect();
   if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)credits.close();
 };
+function updateHint(){
+  const hint=tr(weaving?'轻触落染，试试先用清水润布':'轻触落染，选清水拨动颜色');
+  byId('hint').textContent=hint;
+  cloth.setAttribute('aria-label',hint+(en?' Use arrow keys to move and hold Space to paint.':'。方向键移动，按住空格落染。'));
+}
+byId('language').onclick=()=>{
+  closePanels();
+  en=!en;
+  try{localStorage.setItem('zen-flow.language',en?'en':'zh')}catch{}
+  applyLanguage();
+  updateHint();
+  byId('status').style.opacity=0;
+  Array.from(byId('palette').children).forEach((button,i)=>{
+    button.lastChild.nodeValue=tr(i===5?'清水':dyes[i][0]);
+  });
+  controls();
+  refreshTracks();
+  showLine(state.line||'idle');
+};
+updateHint();
 makeField();linen();palette();controls();size();
