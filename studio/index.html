@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>色无常 · Zen Flow — The Art of Impermanence</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#faf7ee;color:#373b36;font-family:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif;overscroll-behavior:none}
+main{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 54% 40%,#fffef8 8%,#fbf9f2 58%,#f2eee3)}
+#cloth,#weave,#water,#linen{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+#cloth{touch-action:none;cursor:crosshair;outline-offset:-3px}
+#weave{pointer-events:none;opacity:.49}
+#water,#linen{pointer-events:none;transition:opacity .55s;display:block}
+#pointer{position:absolute;width:22px;height:22px;border:1px solid #49493f;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #ffffffaf;pointer-events:none}
+#palette svg{width:70%;height:70%;fill:#e6eff0a8;stroke:#486775;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+header,footer{filter:drop-shadow(0 0 5px #fffdf5a0)}
+
+header{position:absolute;display:flex;flex-direction:row-reverse;align-items:flex-start;top:max(6.5vh,env(safe-area-inset-top));left:5.3vw;gap:clamp(10px,1.25vw,24px);pointer-events:none}
+h1,p{margin:0;font-weight:400;writing-mode:vertical-rl}
+h1{font-family:"STKaiti","Kaiti SC","Songti SC",serif;font-size:clamp(35px,min(4.4vw,6vh),68px);line-height:1;letter-spacing:.2em;color:#212a29}
+p{font-size:clamp(14px,1.16vw,19px);letter-spacing:.3em;margin-top:4px;color:#55564f}
+
+nav{position:absolute;top:max(6vh,env(safe-area-inset-top));right:4.6vw;display:flex;gap:12px;align-items:center}
+button{appearance:none;background:none;color:inherit;border:none;cursor:pointer;padding:0;font:inherit;display:grid;place-items:center;touch-action:manipulation}
+button:focus-visible,#cloth:focus-visible{outline:2px solid #986a45}
+nav button{border:1px solid #67665955;width:44px;height:44px;border-radius:50%;background:#fffcf484;transition:background .2s}
+nav svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover,nav button[aria-pressed=true]{background:#fffdf5;border-color:#707062}
+#sound[aria-pressed=true] .mute{display:none}
+#status{background:#fffdf5db;padding:4px 9px;border-radius:3px;position:absolute;right:0;top:calc(100% + 14px);font-size:14px;letter-spacing:.12em;white-space:nowrap;opacity:0;transition:opacity .28s;pointer-events:none;text-shadow:0 0 3px ivory}
+footer{position:absolute;bottom:max(5vh,20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;text-align:center}
+#hint{display:flex;align-items:center;justify-content:center;gap:16px;color:#585950;letter-spacing:.22em;font-size:clamp(14px,1.1vw,17px);margin-bottom:clamp(22px,4vh,52px);transition:opacity .6s}
+#hint:before,#hint:after{content:"";width:30px;height:1px;background:#756c5866}
+#palette{display:flex;justify-content:center;gap:clamp(5px,2vw,38px)}
+#palette button{pointer-events:auto;width:clamp(52px,6vw,84px);letter-spacing:.17em;font-size:clamp(14px,1.08vw,18px);gap:9px;text-shadow:0 0 6px #fffcf4,0 0 4px #fffcf4}
+#palette span{display:grid;place-items:center;width:clamp(48px,min(6.5vh,5vw),70px);aspect-ratio:1;position:relative;transition:transform .2s}
+#palette span:before{content:"";position:absolute;inset:0;border:1px solid var(--dye);border-radius:49% 51% 52% 48%/50% 52% 48% 50%;opacity:0;transition:opacity .2s}
+#palette canvas{display:block;width:100%;height:auto}
+#palette button[aria-pressed=true] span:before{opacity:.85}
+#palette button:hover span{transform:translateY(-2px)}
+@media(max-width:650px){
+ header{top:max(5vh,env(safe-area-inset-top) + 15px);left:6vw}
+ nav{top:max(4.5vh,env(safe-area-inset-top) + 12px);gap:7px;right:5vw}
+ nav button{width:40px;height:40px}
+ h1{font-size:clamp(31px,8.8vw,42px)}
+ p{font-size:13px;letter-spacing:.23em}
+ #palette{gap:clamp(1px,2.3vw,15px)}
+ #hint{letter-spacing:.12em;gap:10px}
+ #hint:before,#hint:after{width:21px}
+}
+@media(max-width:370px){
+ #palette button{width:14.5vw}
+ #palette span{width:13.6vw}
+ #palette{gap:1.2vw}
+}
+@media(max-height:560px){
+ header{top:5vh;left:3vw}h1{font-size:26px}p{font-size:12px;letter-spacing:.1em}
+ nav{top:4vh;right:3vw;gap:6px}nav button{width:36px;height:36px}
+ footer{bottom:3vh}#hint{font-size:12px;margin-bottom:7px}
+ #palette button{font-size:12px;gap:2px}#palette span{width:min(38px,13vw)}
+}
+[hidden],main[data-art=dye] #water,main[data-art=flow] #linen{display:none!important}
+main[data-art=dye] #weave{opacity:.68}
+nav{z-index:3}
+#current,#speed{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:26px;width:auto;padding:0 15px;font-size:15px;font-variant-numeric:tabular-nums}
+#current:after{content:"";width:5px;height:5px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-2px) rotate(45deg)}
+#speed svg{width:17px;height:17px}
+#modes{position:absolute;top:max(6vh,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;border:1px solid #665e4f55;border-radius:27px;padding:3px;gap:1px;background:#fbf8efe8}
+#modes button{font-size:17px;display:flex;justify-content:center;align-items:center;width:76px;gap:8px;height:36px;border-radius:25px;transition:color .2s,background-color .2s}
+#modes button[aria-pressed=true],.panel button[aria-pressed=true]{background:#304e5b;color:#fffdf4}
+#modes svg{fill:none;width:17px;height:17px;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.panel{position:absolute;top:calc(100% + 9px);padding:5px;background:#fffcf4;border:1px solid #736c5545;box-shadow:0 6px 20px #534b3514;border-radius:16px}
+.panel button{background:none;width:82px;font-size:15px;letter-spacing:.05em;border:none;border-radius:12px}
+.panel button:hover{background:#edeae2}
+#material{left:0}
+#duration{right:50px}
+#status{top:calc(100% + 10px);z-index:-1}
+#hint{text-shadow:0 0 6px #fff,0 0 4px #fff}
+@media(max-width:935px){
+ nav{gap:7px}
+ #current,#speed{padding:0 11px;gap:4px;font-size:14px}
+ #modes button{width:62px;height:32px;font-size:16px;gap:5px}
+}
+@media(max-width:740px){
+ #modes{left:auto;right:5vw;top:calc(max(4.5vh,env(safe-area-inset-top) + 12px) + 52px);transform:none}
+ #modes button{width:64px;height:33px}
+ #status{top:calc(100% + 64px)}
+ nav{right:5vw}
+ #hint{font-size:13px}
+}
+@media(max-width:370px){
+ #speed svg{display:none}
+ #current,#speed{padding:0 9px}
+}
+@media(max-height:560px){
+ #modes{top:calc(4vh + 44px);right:3vw;left:auto;transform:none}
+ #modes button{width:56px;height:29px;font-size:15px}
+ #status{top:calc(100% + 49px)}
+ #hint{font-size:12px}
+ nav{right:3vw}
+}
+#ambients{right:8px;width:min(276px,88vw);padding:14px;overflow:auto;max-height:70vh;overscroll-behavior:contain;box-sizing:border-box}
+#tracks{display:grid;grid-template-columns:1fr 1fr .7fr;gap:5px;margin-bottom:13px}
+#tracks button{width:100%;height:39px;font-size:14px;border-radius:20px}
+#tracks button:not([aria-pressed=true]){border:1px solid #7a745231}
+#tracks button:hover:not([aria-pressed=true]){background:#eeebde}
+#ambients label{display:flex;align-items:center;justify-content:space-between;font-size:14px;letter-spacing:.08em}
+#ambients input{width:70%;height:28px;accent-color:#304e5b;cursor:pointer}
+#ambients details{font-size:12px;line-height:1.55;color:#646458;margin-top:6px}
+#ambients summary{cursor:pointer;width:max-content}
+#ambients a{color:#35566a}
+@media(prefers-reduced-motion:reduce){*:not(.verse-text){transition:none!important}}
+main[data-art=dye] #touchLabel{display:none}
+#about{pointer-events:auto;margin:auto;min-width:40px;min-height:46px;color:#754334;gap:6px;font-size:12px;letter-spacing:.14em}
+#about span{padding-left:.14em}
+#credits{width:min(86vw,344px);max-height:86vh;overflow:auto;overscroll-behavior:contain;padding:30px 20px;border:1px solid #c1b39d;border-radius:15px;background:#fffbf1;color:#273c41;text-align:center;box-shadow:0 12px 48px #273c412c}
+#credits::backdrop{background:#263a4254}
+#dismiss{position:absolute;right:4px;top:4px;width:44px;height:44px;font:24px serif;color:#595851}
+#credits h2{font:normal 31px "STKaiti","Kaiti SC",serif;letter-spacing:.22em;text-indent:.22em;margin:0 0 6px}
+#credits small{font-size:13px;letter-spacing:.24em;text-indent:.24em;display:block;color:#8e4635}
+#credits dl{margin:22px 0 20px;padding:0;border-block:1px solid #e1d9c9}
+#credits dt{margin-top:18px;color:#65685f;font-size:13px}
+#credits dd{font-size:16px;line-height:1.55;margin:4px 0 18px}
+#credits a{color:#225969;text-underline-offset:3px}
+#credits aside{font-size:12px;line-height:1.8;color:#646459}
+@media(max-height:500px){#about{gap:2px}}
+header p{line-height:1.75;white-space:nowrap}#credits small{line-height:1.8}
+#about{color:#66665c}
+.subtitle{font:italic 14px/1.5 Georgia,serif;color:#506366;margin:0 auto 13px}
+#verse{position:relative}
+#verse .verse-text{display:block;opacity:0;transition:opacity 2.4s ease-in-out;will-change:opacity}
+#verse span+span{position:absolute;right:0;top:0}
+#verse[data-line="ink"] span:first-child,#verse[data-line="fade"] span:last-child{opacity:1;transition-delay:1.95s}
+#verse[data-line="ink"]:not(.returning) span:first-child{transition-delay:0s}
+</style>
+<main data-art="flow">
+<canvas id="linen" aria-hidden="true"></canvas>
+<canvas id="water" aria-hidden="true"></canvas>
+<canvas id="cloth" tabindex="0" aria-label="轻触落染，选清水拨动颜色。键盘方向键移动，按住空格并移动可拖动。"></canvas>
+<div id="weave"></div><div id="pointer" hidden></div>
+<header>
+<div><h1>色无常</h1>
+<button id="about" aria-label="关于色无常" aria-haspopup="dialog"><span>关于</span></button>
+</div><p id="verse" data-line="idle"><span class="verse-text">染得一池心上色</span><span class="verse-text">静观来去不须留</span></p>
+</header>
+<nav aria-label="画面控制">
+<button id="current" aria-haspopup="true" aria-expanded="false" aria-controls="material" title="水势">流动</button>
+<div class="panel" id="material" role="group" aria-label="介质" hidden></div>
+<button id="sound" aria-label="声音，当前静音" aria-controls="ambients" aria-expanded="false" aria-pressed="false" title="选择环境声">
+<svg viewBox="0 0 24 24"><path d="M3 11v2m4-5v8m5-12v16m5-13v10m4-7v4"/><path class="mute" d="M3 21 21 3" stroke="#fcf9ef" stroke-width="4"/><path class="mute" d="M3 21 21 3"/></svg>
+</button>
+<div class="panel" id="ambients" role="group" aria-label="声音设置" hidden>
+<div id="tracks"></div>
+<label>环境声<input aria-label="环境声音量" id="ambVolume" type="range" min="0" max="100" value="60"></label>
+<label id="touchLabel">落染声<input aria-label="落染声音量" id="touchVolume" type="range" min="0" max="100" value="60"></label>
+<details><summary>声音来源</summary>
+录音选自 <a href="https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md" target="_blank" rel="noopener">Blanket</a>，在此剪辑、调音和混合。
+<br>溪流与水滴 · gluckose，鸟鸣 · kvgarlic，均为 CC0。
+</details>
+</div>
+<button id="speed" aria-label="褪色时间，当前 30 秒" title="切换褪色时间" aria-haspopup="true" aria-expanded="false" aria-controls="duration">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 6v6l4 2"/></svg><span>30 秒</span>
+</button>
+<div class="panel" id="duration" role="group" aria-label="褪色时间" hidden></div>
+<button id="clear" aria-label="清空画面" title="清空画面">
+<svg viewBox="0 0 24 24"><path d="M3 9h10a3 3 0 1 0-3-3M2 13h17a3 3 0 1 0-3-3m-11 7h7a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+</button>
+<div id="status" role="status"></div>
+</nav>
+<div id="modes" role="group" aria-label="体验方式">
+<button aria-label="染，纤维渗染" title="纤维渗染" aria-pressed="false" id="fabric"><svg viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16M5 2v16M10 2v16M15 2v16"/></svg>染</button>
+<button aria-label="流，水中晕染" title="水中晕染" aria-pressed="true" id="liquid"><svg viewBox="0 0 20 20"><path d="M1 7q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0M1 13q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0"/></svg>流</button>
+</div>
+<footer>
+<div id="hint">轻触落染，选清水拨动颜色</div>
+<div id="palette" role="group" aria-label="植物染料"></div>
+</footer>
+</main>
+<dialog id="credits" aria-labelledby="workTitle">
+<button id="dismiss" aria-label="关闭关于" autofocus>×</button>
+<h2 id="workTitle">色无常</h2>
+<div class="subtitle">Zen Flow — The Art of Impermanence</div>
+<small>染得一池心上色<br>静观来去不须留</small>
+<dl>
+<dt>开发者 / Developer</dt>
+<dd>尚宸鸣 · Vijjādassī Shang</dd>
+<dt>开发协助 / Developed with</dt>
+<dd>Codex</dd>
+<dt>博客 / Blog</dt>
+<dd><a href="https://7panni.com" target="_blank" rel="noopener">7panni.com</a></dd>
+<dt>项目 / Project</dt>
+<dd><a href="https://github.com/7panni/zen-flow-anicca" target="_blank" rel="noopener" style="overflow-wrap:anywhere;font-size:14px">github.com/7panni/zen-flow-anicca</a></dd>
+</dl>
+<aside>声音素材 / <a href="https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md" target="_blank" rel="noopener">Blanket</a> · CC0<br>溪流与水滴 · gluckose　鸟鸣 · kvgarlic</aside>
+</dialog>
+<script src="paper.js"></script>
+<script src="flow.js"></script>
+<script src="pigment.js"></script>
+<script src="gpu.js"></script>
+<script src="fiber.js"></script>
+<script src="ambience.js"></script>
+<script src="stream.js"></script>
+<script src="sound.js"></script>
+<script src="play.js"></script>
+</html>

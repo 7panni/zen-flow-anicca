@@ -1,0 +1,5 @@
+work/
+.DS_Store
+*.keystore
+*.jks
+*.apk
